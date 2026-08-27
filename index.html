@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechZone - Blog de Tecnologia</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0f14;
+            color: #e8edf2;
+        }
+
+        header {
+            background: #10161d;
+            border-bottom: 1px solid #2b3540;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #00e5ff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #00e5ff;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 30px;
+            border: 1px solid #29343f;
+            background: #111820;
+        }
+
+        .hero h1 {
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #9da9b5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px 40px;
+        }
+
+        .titulo {
+            border-left: 4px solid #00e5ff;
+            padding-left: 10px;
+            margin: 25px 0 12px;
+        }
+
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border-top: 1px solid #29343f;
+            border-left: 1px solid #29343f;
+        }
+
+        .post {
+            padding: 18px;
+            background: #10161d;
+            border-right: 1px solid #29343f;
+            border-bottom: 1px solid #29343f;
+            min-height: 180px;
+        }
+
+        .post:hover {
+            background: #151e27;
+        }
+
+        .categoria {
+            color: #00e5ff;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .post h2 {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        .post p {
+            color: #9da9b5;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .post button {
+            margin-top: 15px;
+            padding: 7px 12px;
+            border: 1px solid #00e5ff;
+            background: transparent;
+            color: #00e5ff;
+            cursor: pointer;
+        }
+
+        .post button:hover {
+            background: #00e5ff;
+            color: #071014;
+        }
+
+        .sobre {
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #29343f;
+            background: #10161d;
+        }
+
+        footer {
+            border-top: 1px solid #29343f;
+            padding: 20px;
+            text-align: center;
+            color: #71808d;
+            font-size: 13px;
+        }
+
+        #mensagem {
+            display: none;
+            margin-top: 20px;
+            padding: 12px;
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+        }
+
+        @media (max-width: 800px) {
+            .posts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .posts {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            .hero {
+                margin: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">⚡ TechZone</div>
+
+        <nav>
+            <a href="#">Início</a>
+            <a href="#posts">Posts</a>
+            <a href="#sobre">Sobre</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Blog de Tecnologia</h1>
+        <p>
+            Notícias, novidades, inteligência artificial, programação,
+            celulares, computadores e tudo sobre tecnologia.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <h2 class="titulo" id="posts">Últimos Posts</h2>
+
+        <section class="posts">
+
+            <article class="post">
+                <span class="categoria">IA</span>
+                <h2>O futuro da Inteligência Artificial</h2>
+                <p>
+                    Descubra como a inteligência artificial está mudando
+                    a tecnologia e o nosso dia a dia.
+                </p>
+                <button onclick="lerPost('Inteligência Artificial')">
+                    Ler post
+                </button>
+            </article>
+
+            <article class="post">
+                <span class="categoria">Programação</span>
+                <h2>Por que aprender JavaScript?</h2>
+                <p>
+                    JavaScript é uma das linguagens mais utilizadas
+                    para criar sites e aplicações modernas.
+                </p>
+                <button onclick="lerPost('JavaScript')">
+                    Ler post
+                </button>
+            </article>
+
+            <article class="post">
+                <span class="categoria">Hardware</span>
+                <h2>Como escolher um PC gamer?</h2>
+                <p>
+                    Veja os principais componentes que você deve observar
+                    antes de montar ou comprar um computador.
+                </p>
+                <button onclick="lerPost('PC Gamer')">
+                    Ler post
+                </button>
+            </article>
+
+            <article class="post">
+                <span class="categoria">Celulares</span>
+                <h2>Smartphones estão cada vez mais rápidos</h2>
+                <p>
+                    Processadores modernos e novas tecnologias estão
+                    tornando os celulares cada vez mais poderosos.
+                </p>
+                <button onclick="lerPost('Smartphones')">
+                    Ler post
+                </button>
+            </article>
+
+            <article class="post">
+                <span class="categoria">Cybersecurity</span>
+                <h2>Como proteger suas contas?</h2>
+                <p>
+                    Senhas fortes, autenticação em dois fatores e outros
+                    cuidados podem melhorar sua segurança digital.
+                </p>
+                <button onclick="lerPost('Segurança Digital')">
+                    Ler post
+                </button>
+            </article>
+
+            <article class="post">
+                <span class="categoria">Tecnologia</span>
+                <h2>O que esperar da tecnologia?</h2>
+                <p>
+                    Conheça algumas das tendências que podem transformar
+                    a tecnologia nos próximos anos.
+                </p>
+                <button onclick="lerPost('Futuro da Tecnologia')">
+                    Ler post
+                </button>
+            </article>
+
+        </section>
+
+        <div id="mensagem"></div>
+
+        <section class="sobre" id="sobre">
+            <h2>Sobre o TechZone</h2>
+
+            <br>
+
+            <p>
+                O TechZone é um blog criado para compartilhar conteúdos
+                sobre tecnologia, programação, inteligência artificial,
+                hardware e novidades do mundo digital.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 TechZone — Blog de Tecnologia
+    </footer>
+
+    <script>
+        function lerPost(nome) {
+            const mensagem = document.getElementById("mensagem");
+
+            mensagem.style.display = "block";
+
+            mensagem.innerHTML =
+                "Você selecionou o post: <strong>" +
+                nome +
+                "</strong>. Em breve este artigo estará disponível!";
+        }
+    </script>
+
+</body>
+</html>
